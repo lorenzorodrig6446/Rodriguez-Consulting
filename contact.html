@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — Rodriguez Consulting</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1a2a5e;
+      --navy-dark: #0f1a3d;
+      --navy-light: #243570;
+      --gold: #c9922a;
+      --gold-light: #e0a93a;
+      --white: #ffffff;
+      --off-white: #f7f6f2;
+      --text: #2c2c2c;
+      --text-light: #6b6b6b;
+      --border: #e2ddd5;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      color: var(--text);
+      background: var(--white);
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.97);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 60px;
+      height: 72px;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--navy);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--navy);
+      color: var(--white) !important;
+      padding: 10px 24px;
+      border-radius: 2px;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--gold) !important; }
+
+    /* PAGE HEADER */
+    .page-header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      padding: 140px 60px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(201,146,42,0.1) 0%, transparent 60%);
+    }
+
+    .page-header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 16px;
+    }
+
+    .page-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--gold-light);
+    }
+
+    .page-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+    }
+
+    /* CONTACT CONTENT */
+    .contact-section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 100px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .contact-info p {
+      font-size: 1rem;
+      color: var(--text-light);
+      line-height: 1.8;
+      margin-bottom: 48px;
+    }
+
+    .contact-card {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .contact-card-header {
+      background: var(--navy);
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .contact-card-header svg {
+      width: 36px;
+      height: 36px;
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    .contact-card-header div h3 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 4px;
+    }
+
+    .contact-card-header div p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      margin: 0;
+      line-height: 1;
+    }
+
+    .contact-card-body {
+      padding: 32px;
+      background: var(--off-white);
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contact-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .contact-row:first-child { padding-top: 0; }
+
+    .contact-row-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+
+    .contact-row-icon svg { width: 18px; height: 18px; }
+
+    .contact-row-text label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+
+    .contact-row-text a, .contact-row-text span {
+      font-size: 0.97rem;
+      font-weight: 500;
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    .contact-row-text a:hover { color: var(--gold); }
+
+    /* RIGHT SIDE - supplementary info */
+    .contact-supplementary {}
+
+    .info-block {
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-block:last-child { border-bottom: none; margin-bottom: 0; }
+
+    .info-block .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .info-block .section-label::after {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .info-block h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .info-block p {
+      font-size: 0.92rem;
+      color: var(--text-light);
+      line-height: 1.75;
+    }
+
+    .response-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      color: var(--text-light);
+    }
+
+    .tag::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy-dark);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 40px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    footer p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.05em;
+    }
+
+    footer nav a {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      margin-left: 24px;
+      transition: color 0.2s;
+    }
+
+    footer nav a:hover { color: var(--gold-light); }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 24px; }
+      .page-header { padding: 120px 24px 60px; }
+      .contact-section { grid-template-columns: 1fr; gap: 48px; padding: 60px 24px; }
+      footer { flex-direction: column; gap: 20px; text-align: center; padding: 32px 24px; }
+      footer nav { margin-top: 8px; }
+      footer nav a { margin: 0 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="index.html">
+      <svg width="38" height="38" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="55" width="22" height="38" rx="2" fill="#1a2a5e"/>
+        <rect x="38" y="38" width="22" height="55" rx="2" fill="#243570"/>
+        <rect x="68" y="22" width="22" height="71" rx="2" fill="#1a2a5e"/>
+        <path d="M12 62 Q50 30 88 10" stroke="#c9922a" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <polygon points="88,10 78,14 84,20" fill="#c9922a"/>
+        <circle cx="40" cy="16" r="7" fill="#1a2a5e"/>
+        <path d="M33 22 Q38 35 46 28" stroke="#1a2a5e" stroke-width="4" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span style="font-family:'Cormorant Garamond',serif; font-size:1.25rem; font-weight:700; color:var(--navy); letter-spacing:0.04em;">RODRIGUEZ <span style="color:var(--gold); font-weight:400; font-size:0.9rem; display:block; letter-spacing:0.18em; line-height:1; margin-top:-2px;">CONSULTING</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#process">Process</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-header-inner">
+      <div class="page-eyebrow">Get in Touch</div>
+      <h1>Start Your<br/>Custom Project</h1>
+    </div>
+  </div>
+
+  <!-- CONTACT CONTENT -->
+  <div class="contact-section">
+
+    <!-- LEFT: Contact card -->
+    <div class="contact-info">
+      <h2>Let's Talk About Your Vision</h2>
+      <p>Whether you have a fully developed idea or just a rough concept, reach out and we'll start the conversation. All projects begin with a simple consultation.</p>
+
+      <div class="contact-card">
+        <div class="contact-card-header">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          <div>
+            <h3>Your Point of Contact</h3>
+            <p>Lorenzo Rodriguez</p>
+          </div>
+        </div>
+        <div class="contact-card-body">
+          <div class="contact-row">
+            <div class="contact-row-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div class="contact-row-text">
+              <label>Email</label>
+              <a href="mailto:lorenzorodrig64@gmail.com">lorenzorodrig64@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-row-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div class="contact-row-text">
+              <label>Response Time</label>
+              <span>Within 24–48 hours</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: What to expect -->
+    <div class="contact-supplementary">
+
+      <div class="info-block">
+        <div class="section-label">What to Include</div>
+        <h3>Tips for Your First Message</h3>
+        <p>The more context you share upfront, the faster we can get started. Consider including details like the size, intended location, preferred material finish, and any reference images or inspirations you have in mind.</p>
+        <div class="response-tags">
+          <span class="tag">Desired dimensions</span>
+          <span class="tag">Room or desk placement</span>
+          <span class="tag">Style preferences</span>
+          <span class="tag">Inspiration images</span>
+          <span class="tag">Timeline</span>
+        </div>
+      </div>
+
+      <div class="info-block">
+        <div class="section-label">Our Promise</div>
+        <h3>No Vision Too Big or Small</h3>
+        <p>From a simple desk ornament to a detailed wall sculpture, Rodriguez Consulting is here to bring your idea to life — through a process that keeps you involved and informed from the very first draft to the final print.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span style="font-family:'Cormorant Garamond',serif; font-size:1rem; font-weight:700; color:rgba(255,255,255,0.5); letter-spacing:0.08em;">RODRIGUEZ CONSULTING</span>
+    <p>&copy; 2026 Rodriguez Consulting. All rights reserved.</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </footer>
+
+</body>
+</html>
