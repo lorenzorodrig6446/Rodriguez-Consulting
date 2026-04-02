@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pricing — Rodriguez Consulting</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1a2a5e;
+      --navy-dark: #0f1a3d;
+      --navy-light: #243570;
+      --gold: #c9922a;
+      --gold-light: #e0a93a;
+      --white: #ffffff;
+      --off-white: #f7f6f2;
+      --text: #2c2c2c;
+      --text-light: #6b6b6b;
+      --border: #e2ddd5;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Jost', sans-serif; color: var(--text); background: var(--white); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.97);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 60px; height: 72px;
+      backdrop-filter: blur(8px);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--navy); transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--navy); color: var(--white) !important;
+      padding: 10px 24px; border-radius: 2px; transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--gold) !important; }
+
+    /* PAGE HEADER */
+    .page-header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      padding: 140px 60px 80px; position: relative; overflow: hidden;
+    }
+    .page-header::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(201,146,42,0.1) 0%, transparent 60%);
+    }
+    .page-header-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+    .page-eyebrow {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gold-light); margin-bottom: 16px;
+    }
+    .page-eyebrow::before {
+      content: ''; display: block; width: 32px; height: 1px; background: var(--gold-light);
+    }
+    .page-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 700;
+      color: var(--white); line-height: 1.1; margin-bottom: 16px;
+    }
+    .page-header p {
+      font-size: 1rem; font-weight: 300; color: rgba(255,255,255,0.65);
+      max-width: 520px; line-height: 1.75;
+    }
+
+    /* PRICING SECTION */
+    .pricing-section {
+      max-width: 1100px; margin: 0 auto; padding: 100px 60px;
+    }
+
+    .section-label {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 16px;
+    }
+    .section-label::after { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+
+    .pricing-intro { max-width: 660px; margin-bottom: 64px; }
+    .pricing-intro h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+      color: var(--navy); line-height: 1.15; margin-bottom: 16px;
+    }
+    .pricing-intro p { font-size: 1rem; color: var(--text-light); line-height: 1.8; }
+
+    /* CARDS */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .pricing-card {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: box-shadow 0.25s, transform 0.25s;
+      background: var(--white);
+      position: relative;
+    }
+    .pricing-card:hover {
+      box-shadow: 0 12px 40px rgba(26,42,94,0.1);
+      transform: translateY(-4px);
+    }
+
+    /* Featured card */
+    .pricing-card.featured {
+      border-color: var(--navy);
+      box-shadow: 0 8px 32px rgba(26,42,94,0.12);
+    }
+    .pricing-card.featured::before {
+      content: 'Most Popular';
+      position: absolute; top: 0; right: 0;
+      background: var(--gold); color: var(--white);
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 6px 14px;
+    }
+
+    .card-header {
+      padding: 36px 32px 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pricing-card.featured .card-header { background: var(--navy); }
+
+    .tier-label {
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 10px;
+    }
+    .pricing-card.featured .tier-label { color: var(--gold-light); }
+
+    .tier-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 700;
+      color: var(--navy); margin-bottom: 8px; line-height: 1;
+    }
+    .pricing-card.featured .tier-name { color: var(--white); }
+
+    .tier-desc {
+      font-size: 0.88rem; color: var(--text-light); line-height: 1.65;
+    }
+    .pricing-card.featured .tier-desc { color: rgba(255,255,255,0.65); }
+
+    .price-block {
+      padding: 24px 32px;
+      border-bottom: 1px solid var(--border);
+      background: var(--off-white);
+    }
+    .pricing-card.featured .price-block { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.1); }
+
+    .price-amount {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.2rem; font-weight: 700;
+      color: var(--navy); line-height: 1;
+    }
+    .pricing-card.featured .price-amount { color: var(--gold-light); }
+
+    .price-note {
+      font-size: 0.78rem; color: var(--text-light);
+      margin-top: 4px; line-height: 1.5;
+    }
+    .pricing-card.featured .price-note { color: rgba(255,255,255,0.5); }
+
+    .card-body { padding: 28px 32px; }
+    .pricing-card.featured .card-body { background: var(--navy); }
+
+    .feature-list { list-style: none; margin-bottom: 28px; }
+    .feature-list li {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 0.88rem; color: var(--text-light);
+      line-height: 1.6; padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .feature-list li:last-child { border-bottom: none; }
+    .pricing-card.featured .feature-list li { color: rgba(255,255,255,0.7); border-color: rgba(255,255,255,0.08); }
+
+    .check {
+      width: 18px; height: 18px; flex-shrink: 0; color: var(--gold);
+      margin-top: 2px;
+    }
+    .pricing-card.featured .check { color: var(--gold-light); }
+
+    .turnaround {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--navy);
+      margin-bottom: 24px;
+    }
+    .pricing-card.featured .turnaround { color: rgba(255,255,255,0.6); }
+    .turnaround svg { width: 16px; height: 16px; color: var(--gold); flex-shrink: 0; }
+    .pricing-card.featured .turnaround svg { color: var(--gold-light); }
+
+    .btn-primary {
+      display: block; text-align: center;
+      background: var(--navy); color: var(--white);
+      padding: 14px 24px; border-radius: 2px;
+      text-decoration: none; font-size: 0.82rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold); }
+    .pricing-card.featured .btn-primary { background: var(--gold); }
+    .pricing-card.featured .btn-primary:hover { background: var(--gold-light); }
+
+    /* WHAT'S ALWAYS INCLUDED */
+    .always-included {
+      background: var(--off-white);
+      border-top: 3px solid var(--gold);
+      padding: 80px 60px;
+    }
+    .always-inner {
+      max-width: 1100px; margin: 0 auto;
+    }
+    .always-inner h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem; font-weight: 700;
+      color: var(--navy); margin-bottom: 40px;
+    }
+    .always-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;
+    }
+    .always-item { display: flex; align-items: flex-start; gap: 14px; }
+    .always-icon { width: 40px; height: 40px; flex-shrink: 0; color: var(--gold); }
+    .always-item h3 {
+      font-size: 0.85rem; font-weight: 600; color: var(--navy);
+      margin-bottom: 6px; letter-spacing: 0.04em;
+    }
+    .always-item p { font-size: 0.85rem; color: var(--text-light); line-height: 1.6; }
+
+    /* FAQ */
+    .faq-section { max-width: 1100px; margin: 0 auto; padding: 100px 60px; }
+    .faq-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem; font-weight: 700;
+      color: var(--navy); margin-bottom: 48px;
+    }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .faq-item {}
+    .faq-item h3 {
+      font-size: 0.95rem; font-weight: 600; color: var(--navy);
+      margin-bottom: 10px; padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-item p { font-size: 0.9rem; color: var(--text-light); line-height: 1.75; }
+
+    /* CTA */
+    .cta-section {
+      background: var(--navy-dark); padding: 100px 60px;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(201,146,42,0.1) 0%, transparent 70%);
+    }
+    .cta-inner { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+    .cta-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem; font-weight: 700;
+      color: var(--white); margin-bottom: 16px;
+    }
+    .cta-section p { color: rgba(255,255,255,0.65); font-size: 1rem; line-height: 1.75; margin-bottom: 40px; }
+    .cta-eyebrow {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gold-light); margin-bottom: 16px;
+      justify-content: center;
+    }
+    .cta-eyebrow::after { content: ''; display: block; width: 24px; height: 1px; background: var(--gold-light); }
+    .cta-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold-light); }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy-dark); border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 40px 60px; display: flex; align-items: center; justify-content: space-between;
+    }
+    footer p { font-size: 0.8rem; color: rgba(255,255,255,0.4); letter-spacing: 0.05em; }
+    footer nav a {
+      font-size: 0.8rem; color: rgba(255,255,255,0.4);
+      text-decoration: none; margin-left: 24px; transition: color 0.2s;
+    }
+    footer nav a:hover { color: var(--gold-light); }
+
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .page-header { padding: 120px 24px 60px; }
+      .pricing-section { padding: 60px 24px; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .always-included { padding: 60px 24px; }
+      .always-grid { grid-template-columns: 1fr 1fr; }
+      .faq-section { padding: 60px 24px; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .cta-section { padding: 70px 24px; }
+      footer { flex-direction: column; gap: 20px; text-align: center; padding: 32px 24px; }
+      footer nav { margin-top: 8px; }
+      footer nav a { margin: 0 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="index.html">
+      <svg width="38" height="38" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="55" width="22" height="38" rx="2" fill="#1a2a5e"/>
+        <rect x="38" y="38" width="22" height="55" rx="2" fill="#243570"/>
+        <rect x="68" y="22" width="22" height="71" rx="2" fill="#1a2a5e"/>
+        <path d="M12 62 Q50 30 88 10" stroke="#c9922a" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <polygon points="88,10 78,14 84,20" fill="#c9922a"/>
+        <circle cx="40" cy="16" r="7" fill="#1a2a5e"/>
+        <path d="M33 22 Q38 35 46 28" stroke="#1a2a5e" stroke-width="4" stroke-linecap="round" fill="none"/>
+      </svg>
+      <span style="font-family:'Cormorant Garamond',serif; font-size:1.25rem; font-weight:700; color:var(--navy); letter-spacing:0.04em;">RODRIGUEZ <span style="color:var(--gold); font-weight:400; font-size:0.9rem; display:block; letter-spacing:0.18em; line-height:1; margin-top:-2px;">CONSULTING</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#process">Process</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-header-inner">
+      <div class="page-eyebrow">Transparent Pricing</div>
+      <h1>Simple, Honest<br/>Project Pricing</h1>
+      <p>Every project is unique, but our pricing structure is straightforward. Choose the tier that fits your vision — all packages include the same collaborative design process.</p>
+    </div>
+  </div>
+
+  <!-- PRICING CARDS -->
+  <section class="pricing-section">
+    <div class="pricing-intro">
+      <div class="section-label">Our Packages</div>
+      <h2>Three Tiers,<br/>One Process</h2>
+      <p>Regardless of which tier you choose, every project begins with a consultation, proceeds through iterative CAD design reviews, and ends with a professionally 3D printed piece delivered to your door. Complexity and scope determine the tier — not the care we put into your project.</p>
+    </div>
+
+    <div class="pricing-grid">
+
+      <!-- SIMPLE -->
+      <div class="pricing-card">
+        <div class="card-header">
+          <div class="tier-label">Tier 01</div>
+          <div class="tier-name">Simple</div>
+          <p class="tier-desc">Ideal for single-element decorative pieces with a clear, well-defined concept and minimal geometric complexity.</p>
+        </div>
+        <div class="price-block">
+          <div class="price-amount">$150</div>
+          <div class="price-note">Starting price · Final quote given after consultation</div>
+        </div>
+        <div class="card-body">
+          <div class="turnaround">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+            Estimated 5–7 days
+          </div>
+          <ul class="feature-list">
+            <li>
+              <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Single geometric form or motif
+            </li>
+            <li>
+              <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Up to 2 design revision rounds
+            </li>
+            <li>
+              <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Single color / material
+            </li>
+            <li>
+              <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Print size up to 6 × 6 × 6 in
+            </li>
+            <li>
+              <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Digital render preview included
+            </li>
+          </ul>
+          <a href="contact.html" class="btn-primary">Get Started</a>
+        </div>
+      </div>
+
+      <!-- STANDARD (featured) -->
+      <div class="pricing-card featured">
+        <div class="card-header">
+          <div class="tier-label">Tier 02</div>
+          <div class="tier-name">Standard</div>
+          <p class="tier-desc">Perfect for multi-element pieces, custom text or personalization, and designs that require more detailed back-and-forth to refine.</p>
+        </div>
+        <div class="price-block">
+          <div class="price-amount">$250</div>
+          <div class="price-note">Starting price · Final quote given after consultation</div>
+        </div>
+        <div class="card-body">
+          <div class="turnaround">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+            Estimated 7–12 days
+          </div>
+          <ul class="feature-list">
+            <li>
+              <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Multi-element or personalized design
+            </li>
+            <li>
+              <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Up to 4 design revision rounds
+            </li>
+            <li>
+              <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Custom text, names, or dates
+            </li>
+            <li>
+              <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Print size up to 10 × 10 × 10 in
+            </li>
+            <li>
+              <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Choice of 2 finish colors
+            </li>
+            <li>
+              <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Digital render preview included
+            </li>
+          </ul>
+          <a href="contact.html" class="btn-primary">Get Started</a>
+        </div>
+      </div>
+
+      <!-- PREMIUM -->
+      <div class="pricing-card">
+        <div class="card-header">
+          <div class="tier-label">Tier 03</div>
+          <div class="tier-name">Premium</div>
+          <p class="tier-desc">For statement pieces, complex assemblies, large-format prints, or projects that demand the highest level of detail and craftsmanship.</p>
+        </div>
+        <div class="price-block">
+          <div class="price-amount">$400+</div>
+          <div class="price-note">Custom quoted · Complexity determines final price</div>
+        </div>
+        <div class="card-body">
+          <div class="turnaround">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+            Estimated 14–21 days
+          </div>
+          <ul class="feature-list">
+            <li>
+              <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Complex, multi-part assemblies
+            </li>
+            <li>
+              <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Unlimited design revision rounds
+            </li>
+            <li>
+              <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Large-format prints (12+ inches)
+            </li>
+            <li>
+              <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Multi-color or specialty finishes
+            </li>
+            <li>
+              <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Priority communication & updates
+            </li>
+            <li>
+              <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Full HD render set included
+            </li>
+          </ul>
+          <a href="contact.html" class="btn-primary">Get a Quote</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ALWAYS INCLUDED -->
+  <div class="always-included">
+    <div class="always-inner">
+      <div class="section-label">Every Package</div>
+      <h2>Always Included, Regardless of Tier</h2>
+      <div class="always-grid">
+        <div class="always-item">
+          <svg class="always-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
+          </svg>
+          <div>
+            <h3>Free Consultation</h3>
+            <p>Every project starts with a no-commitment conversation to understand your vision and scope.</p>
+          </div>
+        </div>
+        <div class="always-item">
+          <svg class="always-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+          <div>
+            <h3>Original CAD Design</h3>
+            <p>Your piece is modeled from scratch in CAD software — never copied or adapted from a template.</p>
+          </div>
+        </div>
+        <div class="always-item">
+          <svg class="always-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+          <div>
+            <h3>Design Iteration</h3>
+            <p>You review every draft and provide feedback before we move to the next stage or hit print.</p>
+          </div>
+        </div>
+        <div class="always-item">
+          <svg class="always-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
+          </svg>
+          <div>
+            <h3>Quality 3D Print</h3>
+            <p>Printed in-house with quality filament and careful attention to layer resolution and finish.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="section-label">Common Questions</div>
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <h3>Do I need to know exactly what I want?</h3>
+        <p>Not at all. Many clients come in with just a vague idea or a feeling. The consultation process is designed to help you articulate your vision — that's part of what you're paying for.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What if I need more revisions than my tier includes?</h3>
+        <p>Additional revision rounds beyond your tier are available for a small flat fee per round. We'll always communicate clearly before charging anything extra.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I know which tier is right for me?</h3>
+        <p>When in doubt, reach out. After a brief conversation about your idea, we can recommend the right tier together. There's no obligation to commit until you're comfortable.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Are rush orders available?</h3>
+        <p>Yes. Rush orders can be accommodated depending on current project load and are priced at a premium to reflect the expedited timeline. Contact us to check availability.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What materials do you print with?</h3>
+        <p>We primarily print with PLA and PLA+ filaments, which offer a clean finish and excellent dimensional accuracy for decorative applications. Specialty materials can be discussed for premium projects.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is shipping included in the price?</h3>
+        <p>Shipping is calculated separately based on your location and the size of the finished piece. We'll provide a shipping estimate before you confirm your order.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-inner">
+      <div class="cta-eyebrow">Ready to Begin?</div>
+      <h2>Not Sure Where to Start?</h2>
+      <p>Send us a message describing your idea — no matter how rough — and we'll help you figure out the right tier and next steps together.</p>
+      <a href="contact.html" class="btn-primary" style="display:inline-block; padding:15px 40px;">Contact Rodriguez Consulting</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span style="font-family:'Cormorant Garamond',serif; font-size:1rem; font-weight:700; color:rgba(255,255,255,0.5); letter-spacing:0.08em;">RODRIGUEZ CONSULTING</span>
+    <p>&copy; 2026 Rodriguez Consulting. All rights reserved.</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </footer>
+
+</body>
+</html>
